@@ -1,0 +1,54 @@
+# Python virtual environments
+venv/
+.env/
+.venv/
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Logs and databases
+*.log
+*.sqlite3
+
+# Environment files
+.env
+.env.*
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# IDE project files
+.vscode/
+.idea/
+
+# Misc
+*.bak
+*.swp
+
+# Python requirements
+pip-wheel-metadata/
+
+# Exclude Python package cache
+*.pip
+
+# Exclude coverage reports
+htmlcov/
+.coverage
+.coverage.*
+
+# Exclude test results
+*.pytest_cache/
+
+# Exclude Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+
