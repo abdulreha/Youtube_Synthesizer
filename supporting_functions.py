@@ -37,7 +37,7 @@ def get_transcript(video_id, language="en"):
 
 
 # initialize the Gemini model (corrected model name)
-# llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash-lite", temperature=0.2)
+llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash-lite", temperature=0.2)
 
 
 def translate_transcript(transcript):
