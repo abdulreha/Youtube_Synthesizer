@@ -72,7 +72,7 @@ def get_important_topics(transcript):
         - Keep wording concise and focused on the technical content.
         - Do not phrase them as questions or opinions.
         - Output should be a numbered list.
-        - Show only points that are discussed in the transcript.
+        - Show only points that are discussed in the  transcript.
         Here is the transcript:
         {transcript}
         """)
