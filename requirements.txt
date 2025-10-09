@@ -20,3 +20,4 @@ langchainhub
 pypdf
 rapidocr-onnxruntime
 requests
+sentence-transformers
