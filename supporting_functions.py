@@ -112,10 +112,10 @@ def generate_notes(transcript):
 #     return docs
 
 
-# def create_vector_store(docs):
-#     embedding = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
-#     vector_store = Chroma.from_documents(docs, embedding)
-#     return vector_store
+def create_vector_store(docs):
+    embedding = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
+    vector_store = Chroma.from_documents(docs, embedding)
+    return vector_store
 
 
 def rag_answer(question, vectorstore):
