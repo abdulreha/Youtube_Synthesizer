@@ -106,10 +106,10 @@ def generate_notes(transcript):
         st.error(f"Error generating notes: {e}")
 
 
-# def create_chunks(transcript):
-#     text_splitter = RecursiveCharacterTextSplitter(chunk_size=10000, chunk_overlap=1000)
-#     docs = text_splitter.create_documents([transcript])
-#     return docs
+def create_chunks(transcript):
+    text_splitter = RecursiveCharacterTextSplitter(chunk_size=10000, chunk_overlap=1000)
+    docs = text_splitter.create_documents([transcript])
+    return docs
 
 
 def create_vector_store(docs):
