@@ -48,3 +48,20 @@ Streamlit
 Other custom/required packages listed in your requirements.txt
 
 Supporting Python functions (see supporting_functions.py)
+
+📋 Which Videos Work Best?
+✅ Works Great:
+
+Educational channels (Khan Academy, Crash Course)
+TED Talks
+Tech tutorials
+Conference presentations
+Podcast uploads with captions
+Most professional content
+
+❌ Won't Work:
+
+Personal vlogs without captions
+Music videos without lyrics
+Live streams without auto-captions
+Older videos without subtitles
