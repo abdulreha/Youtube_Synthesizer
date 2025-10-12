@@ -22,6 +22,7 @@ pypdf
 rapidocr-onnxruntime
 requests
 sentence-transformers
+google-api-python-client
 
 # streamlit>=1.28.0
 # python-dotenv>=1.0.0
