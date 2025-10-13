@@ -85,86 +85,86 @@ def parse_duration(duration_str):
         return "Unknown"
 
 
-def format_number(num):
-    """Format large numbers with K, M, B suffixes"""
-    try:
-        num = int(num)
-        if num >= 1_000_000_000:
-            return f"{num/1_000_000_000:.1f}B"
-        elif num >= 1_000_000:
-            return f"{num/1_000_000:.1f}M"
-        elif num >= 1_000:
-            return f"{num/1_000:.1f}K"
-        else:
-            return str(num)
-    except:
-        return "N/A"
+# def format_number(num):
+#     """Format large numbers with K, M, B suffixes"""
+#     try:
+#         num = int(num)
+#         if num >= 1_000_000_000:
+#             return f"{num/1_000_000_000:.1f}B"
+#         elif num >= 1_000_000:
+#             return f"{num/1_000_000:.1f}M"
+#         elif num >= 1_000:
+#             return f"{num/1_000:.1f}K"
+#         else:
+#             return str(num)
+#     except:
+#         return "N/A"
     
-def get_transcript(video_id, language="en"):
-    """Fetch transcript from YouTube video - ORIGINAL WORKING METHOD"""
-    ytt_api = YouTubeTranscriptApi()
-    try:
-        transcript = ytt_api.fetch(video_id, languages=[language])
-        full_transcript = " ".join([i.text for i in transcript])
-        time.sleep(2)  # Reduced from 10 to 2 seconds
-        return full_transcript
-    except Exception as e:
-        st.error(f"Error fetching video: {e}")
-        return None
+# def get_transcript(video_id, language="en"):
+#     """Fetch transcript from YouTube video - ORIGINAL WORKING METHOD"""
+#     ytt_api = YouTubeTranscriptApi()
+#     try:
+#         transcript = ytt_api.fetch(video_id, languages=[language])
+#         full_transcript = " ".join([i.text for i in transcript])
+#         time.sleep(2)  # Reduced from 10 to 2 seconds
+#         return full_transcript
+#     except Exception as e:
+#         st.error(f"Error fetching video: {e}")
+#         return None
 
 
-def translate_transcript(transcript):
-    """Translate transcript to English"""
-    if not transcript:
-        return None
+# def translate_transcript(transcript):
+#     """Translate transcript to English"""
+#     if not transcript:
+#         return None
         
-    try:
-        prompt = ChatPromptTemplate.from_template("""
-        You are an expert translator with deep cultural and linguistic knowledge.
-        I will provide you with a transcript. Your task is to translate it into English with absolute accuracy, preserving:
-        - Full meaning and context (no omissions, no additions).
-        - Tone and style (formal/informal, emotional/neutral as in original).
-        - Nuances, idioms, and cultural expressions (adapt appropriately while keeping intent).
-        - Speaker's voice (same perspective, no rewriting into third-person).
-        Do not summarize or simplify. The translation should read naturally in the target language but stay as close as possible to the original intent.
+#     try:
+#         prompt = ChatPromptTemplate.from_template("""
+#         You are an expert translator with deep cultural and linguistic knowledge.
+#         I will provide you with a transcript. Your task is to translate it into English with absolute accuracy, preserving:
+#         - Full meaning and context (no omissions, no additions).
+#         - Tone and style (formal/informal, emotional/neutral as in original).
+#         - Nuances, idioms, and cultural expressions (adapt appropriately while keeping intent).
+#         - Speaker's voice (same perspective, no rewriting into third-person).
+#         Do not summarize or simplify. The translation should read naturally in the target language but stay as close as possible to the original intent.
 
-        Transcript:
-        {transcript}
-        """)
-        chain = prompt | llm
-        response = chain.invoke({"transcript": transcript})
-        return response.content
-    except Exception as e:
-        st.error(f"Error fetching translation: {e}")
-        return transcript
+#         Transcript:
+#         {transcript}
+#         """)
+#         chain = prompt | llm
+#         response = chain.invoke({"transcript": transcript})
+#         return response.content
+#     except Exception as e:
+#         st.error(f"Error fetching translation: {e}")
+#         return transcript
 
 
-def get_important_topics(transcript):
-    """Extract important topics from transcript"""
-    if not transcript:
-        return None
+# def get_important_topics(transcript):
+#     """Extract important topics from transcript"""
+#     if not transcript:
+#         return None
         
-    try:
-        prompt = ChatPromptTemplate.from_template("""
-        You are an assistant that extracts the 7 most important topics discussed in a video transcript.
+#     try:
+#         prompt = ChatPromptTemplate.from_template("""
+#         You are an assistant that extracts the 7 most important topics discussed in a video transcript.
 
-        Rules:
-        - Summarize into exactly 7 major points.
-        - Each point should represent a key topic or concept, not small details.
-        - Keep wording concise and focused on the content.
-        - Do not phrase them as questions or opinions.
-        - Format as: **Topic**: Brief explanation
-        - Show only points that are discussed in the transcript.
+#         Rules:
+#         - Summarize into exactly 7 major points.
+#         - Each point should represent a key topic or concept, not small details.
+#         - Keep wording concise and focused on the content.
+#         - Do not phrase them as questions or opinions.
+#         - Format as: **Topic**: Brief explanation
+#         - Show only points that are discussed in the transcript.
         
-        Here is the transcript:
-        {transcript}
-        """)
-        chain = prompt | llm
-        response = chain.invoke({"transcript": transcript})
-        return response.content
-    except Exception as e:
-        st.error(f"Error fetching topics: {e}")
-        return None
+#         Here is the transcript:
+#         {transcript}
+#         """)
+#         chain = prompt | llm
+#         response = chain.invoke({"transcript": transcript})
+#         return response.content
+#     except Exception as e:
+#         st.error(f"Error fetching topics: {e}")
+#         return None
 
 
 def generate_notes(transcript):
@@ -225,34 +225,34 @@ def generate_summary(transcript):
 
 
 # NEW FUNCTION: Extract Key Quotes
-def extract_key_quotes(transcript):
-    """Extract memorable quotes and key statements"""
-    if not transcript:
-        return None
+# def extract_key_quotes(transcript):
+#     """Extract memorable quotes and key statements"""
+#     if not transcript:
+#         return None
         
-    try:
-        prompt = ChatPromptTemplate.from_template("""
-        Extract 5-7 of the most impactful, memorable, or insightful quotes from this transcript.
+#     try:
+#         prompt = ChatPromptTemplate.from_template("""
+#         Extract 5-7 of the most impactful, memorable, or insightful quotes from this transcript.
         
-        Select quotes that:
-        - Capture core concepts or wisdom
-        - Are self-contained and meaningful
-        - Represent key takeaways
+#         Select quotes that:
+#         - Capture core concepts or wisdom
+#         - Are self-contained and meaningful
+#         - Represent key takeaways
         
-        Format as:
-        > "Quote text here"
+#         Format as:
+#         > "Quote text here"
         
-        ---
+#         ---
 
-        Transcript:
-        {transcript}
-        """)
-        chain = prompt | llm
-        response = chain.invoke({"transcript": transcript})
-        return response.content
-    except Exception as e:
-        st.error(f"Error extracting quotes: {e}")
-        return None
+#         Transcript:
+#         {transcript}
+#         """)
+#         chain = prompt | llm
+#         response = chain.invoke({"transcript": transcript})
+#         return response.content
+#     except Exception as e:
+#         st.error(f"Error extracting quotes: {e}")
+#         return None
 
 
 def create_chunks(transcript):
@@ -313,13 +313,13 @@ def rag_answer(question, vectorstore):
 
 
 # NEW FUNCTION: Estimate Reading Time
-def estimate_reading_time(text):
-    """Estimate reading time in minutes"""
-    if not text:
-        return 0
-    words = len(text.split())
-    minutes = max(1, round(words / 200))  # Average 200 words per minute
-    return minutes
+# def estimate_reading_time(text):
+#     """Estimate reading time in minutes"""
+#     if not text:
+#         return 0
+#     words = len(text.split())
+#     minutes = max(1, round(words / 200))  # Average 200 words per minute
+#     return minutes
 
 
 # NEW FUNCTION: Export Notes
