@@ -100,17 +100,17 @@ def format_number(num):
     except:
         return "N/A"
     
-# def get_transcript(video_id, language="en"):
-#     """Fetch transcript from YouTube video - ORIGINAL WORKING METHOD"""
-#     ytt_api = YouTubeTranscriptApi()
-#     try:
-#         transcript = ytt_api.fetch(video_id, languages=[language])
-#         full_transcript = " ".join([i.text for i in transcript])
-#         time.sleep(2)  # Reduced from 10 to 2 seconds
-#         return full_transcript
-#     except Exception as e:
-#         st.error(f"Error fetching video: {e}")
-#         return None
+def get_transcript(video_id, language="en"):
+    """Fetch transcript from YouTube video - ORIGINAL WORKING METHOD"""
+    ytt_api = YouTubeTranscriptApi()
+    try:
+        transcript = ytt_api.fetch(video_id, languages=[language])
+        full_transcript = " ".join([i.text for i in transcript])
+        time.sleep(2)  # Reduced from 10 to 2 seconds
+        return full_transcript
+    except Exception as e:
+        st.error(f"Error fetching video: {e}")
+        return None
 
 
 # def translate_transcript(transcript):
