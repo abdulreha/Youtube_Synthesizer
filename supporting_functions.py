@@ -113,30 +113,30 @@ def get_transcript(video_id, language="en"):
         return None
 
 
-# def translate_transcript(transcript):
-#     """Translate transcript to English"""
-#     if not transcript:
-#         return None
+def translate_transcript(transcript):
+    """Translate transcript to English"""
+    if not transcript:
+        return None
         
-#     try:
-#         prompt = ChatPromptTemplate.from_template("""
-#         You are an expert translator with deep cultural and linguistic knowledge.
-#         I will provide you with a transcript. Your task is to translate it into English with absolute accuracy, preserving:
-#         - Full meaning and context (no omissions, no additions).
-#         - Tone and style (formal/informal, emotional/neutral as in original).
-#         - Nuances, idioms, and cultural expressions (adapt appropriately while keeping intent).
-#         - Speaker's voice (same perspective, no rewriting into third-person).
-#         Do not summarize or simplify. The translation should read naturally in the target language but stay as close as possible to the original intent.
+    try:
+        prompt = ChatPromptTemplate.from_template("""
+        You are an expert translator with deep cultural and linguistic knowledge.
+        I will provide you with a transcript. Your task is to translate it into English with absolute accuracy, preserving:
+        - Full meaning and context (no omissions, no additions).
+        - Tone and style (formal/informal, emotional/neutral as in original).
+        - Nuances, idioms, and cultural expressions (adapt appropriately while keeping intent).
+        - Speaker's voice (same perspective, no rewriting into third-person).
+        Do not summarize or simplify. The translation should read naturally in the target language but stay as close as possible to the original intent.
 
-#         Transcript:
-#         {transcript}
-#         """)
-#         chain = prompt | llm
-#         response = chain.invoke({"transcript": transcript})
-#         return response.content
-#     except Exception as e:
-#         st.error(f"Error fetching translation: {e}")
-#         return transcript
+        Transcript:
+        {transcript}
+        """)
+        chain = prompt | llm
+        response = chain.invoke({"transcript": transcript})
+        return response.content
+    except Exception as e:
+        st.error(f"Error fetching translation: {e}")
+        return transcript
 
 
 # def get_important_topics(transcript):
