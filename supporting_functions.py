@@ -85,20 +85,20 @@ def parse_duration(duration_str):
         return "Unknown"
 
 
-# def format_number(num):
-#     """Format large numbers with K, M, B suffixes"""
-#     try:
-#         num = int(num)
-#         if num >= 1_000_000_000:
-#             return f"{num/1_000_000_000:.1f}B"
-#         elif num >= 1_000_000:
-#             return f"{num/1_000_000:.1f}M"
-#         elif num >= 1_000:
-#             return f"{num/1_000:.1f}K"
-#         else:
-#             return str(num)
-#     except:
-#         return "N/A"
+def format_number(num):
+    """Format large numbers with K, M, B suffixes"""
+    try:
+        num = int(num)
+        if num >= 1_000_000_000:
+            return f"{num/1_000_000_000:.1f}B"
+        elif num >= 1_000_000:
+            return f"{num/1_000_000:.1f}M"
+        elif num >= 1_000:
+            return f"{num/1_000:.1f}K"
+        else:
+            return str(num)
+    except:
+        return "N/A"
     
 # def get_transcript(video_id, language="en"):
 #     """Fetch transcript from YouTube video - ORIGINAL WORKING METHOD"""
