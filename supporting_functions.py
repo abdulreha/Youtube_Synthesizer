@@ -139,32 +139,32 @@ def translate_transcript(transcript):
         return transcript
 
 
-# def get_important_topics(transcript):
-#     """Extract important topics from transcript"""
-#     if not transcript:
-#         return None
+def get_important_topics(transcript):
+    """Extract important topics from transcript"""
+    if not transcript:
+        return None
         
-#     try:
-#         prompt = ChatPromptTemplate.from_template("""
-#         You are an assistant that extracts the 7 most important topics discussed in a video transcript.
+    try:
+        prompt = ChatPromptTemplate.from_template("""
+        You are an assistant that extracts the 7 most important topics discussed in a video transcript.
 
-#         Rules:
-#         - Summarize into exactly 7 major points.
-#         - Each point should represent a key topic or concept, not small details.
-#         - Keep wording concise and focused on the content.
-#         - Do not phrase them as questions or opinions.
-#         - Format as: **Topic**: Brief explanation
-#         - Show only points that are discussed in the transcript.
+        Rules:
+        - Summarize into exactly 7 major points.
+        - Each point should represent a key topic or concept, not small details.
+        - Keep wording concise and focused on the content.
+        - Do not phrase them as questions or opinions.
+        - Format as: **Topic**: Brief explanation
+        - Show only points that are discussed in the transcript.
         
-#         Here is the transcript:
-#         {transcript}
-#         """)
-#         chain = prompt | llm
-#         response = chain.invoke({"transcript": transcript})
-#         return response.content
-#     except Exception as e:
-#         st.error(f"Error fetching topics: {e}")
-#         return None
+        Here is the transcript:
+        {transcript}
+        """)
+        chain = prompt | llm
+        response = chain.invoke({"transcript": transcript})
+        return response.content
+    except Exception as e:
+        st.error(f"Error fetching topics: {e}")
+        return None
 
 
 def generate_notes(transcript):
