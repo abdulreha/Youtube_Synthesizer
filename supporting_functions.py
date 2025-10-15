@@ -225,34 +225,34 @@ def generate_summary(transcript):
 
 
 # NEW FUNCTION: Extract Key Quotes
-# def extract_key_quotes(transcript):
-#     """Extract memorable quotes and key statements"""
-#     if not transcript:
-#         return None
+def extract_key_quotes(transcript):
+    """Extract memorable quotes and key statements"""
+    if not transcript:
+        return None
         
-#     try:
-#         prompt = ChatPromptTemplate.from_template("""
-#         Extract 5-7 of the most impactful, memorable, or insightful quotes from this transcript.
+    try:
+        prompt = ChatPromptTemplate.from_template("""
+        Extract 5-7 of the most impactful, memorable, or insightful quotes from this transcript.
         
-#         Select quotes that:
-#         - Capture core concepts or wisdom
-#         - Are self-contained and meaningful
-#         - Represent key takeaways
+        Select quotes that:
+        - Capture core concepts or wisdom
+        - Are self-contained and meaningful
+        - Represent key takeaways
         
-#         Format as:
-#         > "Quote text here"
+        Format as:
+        > "Quote text here"
         
-#         ---
+        ---
 
-#         Transcript:
-#         {transcript}
-#         """)
-#         chain = prompt | llm
-#         response = chain.invoke({"transcript": transcript})
-#         return response.content
-#     except Exception as e:
-#         st.error(f"Error extracting quotes: {e}")
-#         return None
+        Transcript:
+        {transcript}
+        """)
+        chain = prompt | llm
+        response = chain.invoke({"transcript": transcript})
+        return response.content
+    except Exception as e:
+        st.error(f"Error extracting quotes: {e}")
+        return None
 
 
 def create_chunks(transcript):
