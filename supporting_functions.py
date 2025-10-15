@@ -313,13 +313,13 @@ def rag_answer(question, vectorstore):
 
 
 # NEW FUNCTION: Estimate Reading Time
-# def estimate_reading_time(text):
-#     """Estimate reading time in minutes"""
-#     if not text:
-#         return 0
-#     words = len(text.split())
-#     minutes = max(1, round(words / 200))  # Average 200 words per minute
-#     return minutes
+def estimate_reading_time(text):
+    """Estimate reading time in minutes"""
+    if not text:
+        return 0
+    words = len(text.split())
+    minutes = max(1, round(words / 200))  # Average 200 words per minute
+    return minutes
 
 
 # NEW FUNCTION: Export Notes
