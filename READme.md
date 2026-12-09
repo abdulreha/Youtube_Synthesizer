@@ -57,7 +57,7 @@ TED Talks
 Tech tutorials
 Conference presentations
 Podcast uploads with captions
-Most professional content
+Most professional content.
 
 ❌ Won't Work:
 
